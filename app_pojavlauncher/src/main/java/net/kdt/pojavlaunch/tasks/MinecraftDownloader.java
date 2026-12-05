@@ -516,9 +516,8 @@ public class MinecraftDownloader {
         }
         
         private void downloadFile() throws Exception {
-            if(isLocalProfile){
-                throw new RuntimeException("Download failed. Please make sure you are logged in with a Microsoft Account.");
-            }
+            // Offline/local profiles can still download public Minecraft version files,
+            // libraries and assets. Account authentication is not required for these downloads.
 
             try {
                 DownloadUtils.ensureSha1(mTargetPath, mTargetSha1, () -> {
